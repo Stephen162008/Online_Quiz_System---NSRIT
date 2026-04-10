@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-card p-4 p-lg-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge soft-badge mb-3">Python Flask • SQLite • Bootstrap 5</span>
+      <h1 class="display-5 fw-bold mb-3">Simple Online Quiz System</h1>
+      <p class="lead text-white-75 mb-4">Create quizzes, attempt tests, track scores, view leaderboards, and manage everything from one beautiful panel.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg rounded-pill px-4">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">Login</a>
+      </div>
+      <div class="mt-4 text-white-50 small">Default admin: <strong>admin</strong> / <strong>admin123</strong></div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-panel">
+        <div class="feature-row"><i class="bi bi-shield-lock"></i> Admin & student roles</div>
+        <div class="feature-row"><i class="bi bi-clock"></i> Timed quizzes</div>
+        <div class="feature-row"><i class="bi bi-bar-chart"></i> Instant scoring</div>
+        <div class="feature-row"><i class="bi bi-trophy"></i> Leaderboard ranking</div>
+        <div class="feature-row"><i class="bi bi-filetype-csv"></i> CSV export</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if forbidden %}
+<div class="mt-4 alert alert-warning rounded-4 shadow-sm">You do not have access to that page.</div>
+{% endif %}
+
+<section class="mt-4">
+  <div class="row g-4">
+    <div class="col-md-4"><div class="info-card"><i class="bi bi-ui-checks-grid display-6"></i><h5 class="mt-3">Manage quizzes</h5><p>Create, edit, and delete quizzes with a polished admin experience.</p></div></div>
+    <div class="col-md-4"><div class="info-card"><i class="bi bi-pencil-square display-6"></i><h5 class="mt-3">Attempt easily</h5><p>Students get a beautiful quiz page with a live timer and auto scoring.</p></div></div>
+    <div class="col-md-4"><div class="info-card"><i class="bi bi-graph-up-arrow display-6"></i><h5 class="mt-3">Track results</h5><p>History, leaderboard, and CSV export make result handling simple.</p></div></div>
+  </div>
+</section>
+{% endblock %}

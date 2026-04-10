@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="quiz-attempt-head mb-4">
+  <div>
+    <span class="badge soft-badge mb-2">Timed Quiz</span>
+    <h2 class="fw-bold mb-1">{{ quiz.title }}</h2>
+    <p class="text-muted mb-0">{{ quiz.description or 'Answer all questions carefully.' }}</p>
+  </div>
+  <div class="timer-box">
+    <div class="small text-muted mb-1">Time Left</div>
+    <div id="timer" data-end-time="{{ end_time.isoformat() }}Z" class="timer-display">--:--</div>
+  </div>
+</div>
+
+<form method="POST" id="quizForm">
+  <!-- ✅ ADD THIS LINE -->
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="stack-gap">
+    {% for question in questions %}
+    <div class="panel-card question-card">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+        <h5 class="mb-0">Q{{ loop.index }}. {{ question.text }}</h5>
+      </div>
+
+      ```
+      <div class="options-grid">
+        {% set qid = question.id %}
+
+        <input class="btn-check" type="radio" name="q_{{ qid }}" id="q{{ qid }}A" value="A">
+        <label class="quiz-option" for="q{{ qid }}A">{{ question.option_a }}</label>
+
+        <input class="btn-check" type="radio" name="q_{{ qid }}" id="q{{ qid }}B" value="B">
+        <label class="quiz-option" for="q{{ qid }}B">{{ question.option_b }}</label>
+
+        <input class="btn-check" type="radio" name="q_{{ qid }}" id="q{{ qid }}C" value="C">
+        <label class="quiz-option" for="q{{ qid }}C">{{ question.option_c }}</label>
+
+        <input class="btn-check" type="radio" name="q_{{ qid }}" id="q{{ qid }}D" value="D">
+        <label class="quiz-option" for="q{{ qid }}D">{{ question.option_d }}</label>
+      </div>
+    </div>
+    {% endfor %}
+    ```
+
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-3">
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-light rounded-pill px-4">Back</a>
+    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">Submit Quiz</button>
+  </div>
+</form>
+{% endblock %}

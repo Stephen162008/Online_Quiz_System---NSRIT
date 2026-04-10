@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2 class="fw-bold mb-2">Create account</h2>
+    <p class="text-muted mb-4">Register as a student to start attempting quizzes.</p>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3"><label class="form-label">Username</label>{{ form.username(class="form-control form-control-lg", placeholder="Choose a username") }}</div>
+      <div class="mb-3"><label class="form-label">Email</label>{{ form.email(class="form-control form-control-lg", placeholder="Enter email") }}</div>
+      <div class="mb-3"><label class="form-label">Password</label>{{ form.password(class="form-control form-control-lg", placeholder="Create password") }}</div>
+      <div class="mb-4"><label class="form-label">Confirm Password</label>{{ form.confirm_password(class="form-control form-control-lg", placeholder="Repeat password") }}</div>
+      <button class="btn btn-primary btn-lg w-100 rounded-pill">Register</button>
+    </form>
+    <div class="text-center mt-3"><a href="{{ url_for('login') }}">Already have an account? Login</a></div>
+  </div>
+</div>
+{% endblock %}

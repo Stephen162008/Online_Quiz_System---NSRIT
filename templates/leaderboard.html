@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Leaderboard</h2>
+    <p class="text-muted mb-0">Top performers ranked by score and time.</p>
+  </div>
+</section>
+
+<div class="panel-card mb-4">
+  <form method="GET" class="row g-3 align-items-end">
+    <div class="col-md-8">
+      <label class="form-label">Select Quiz</label>
+      <select class="form-select form-select-lg" name="quiz_id">
+        {% for quiz in quizzes %}
+          <option value="{{ quiz.id }}" {% if selected_quiz and quiz.id == selected_quiz.id %}selected{% endif %}>{{ quiz.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-primary btn-lg rounded-pill w-100">Show Leaderboard</button>
+    </div>
+  </form>
+</div>
+
+<div class="panel-card">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="fw-bold mb-0">{{ selected_quiz.title if selected_quiz else 'No quiz selected' }}</h4>
+    {% if selected_quiz %}
+    <a href="{{ url_for('export_quiz_csv', quiz_id=selected_quiz.id) }}" class="btn btn-outline-success btn-sm rounded-pill">Export CSV</a>
+    {% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table table-modern align-middle">
+      <thead><tr><th>Rank</th><th>Student</th><th>Score</th><th>Time</th><th>Completed</th></tr></thead>
+      <tbody>
+        {% for attempt in rows %}
+        <tr>
+          <td><span class="rank-badge">#{{ loop.index }}</span></td>
+          <td>{{ attempt.user.username }}</td>
+          <td><span class="score-pill">{{ attempt.score }}/{{ attempt.total_questions }}</span></td>
+          <td>{{ attempt.time_taken }}s</td>
+          <td>{{ attempt.completed_at.strftime('%d %b %Y') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No results yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

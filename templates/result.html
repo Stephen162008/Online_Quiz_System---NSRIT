@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="result-hero mb-4">
+  <div>
+    <span class="badge soft-badge mb-2">Quiz Result</span>
+    <h2 class="fw-bold mb-1">{{ attempt.quiz.title }}</h2>
+    <p class="text-muted mb-0">
+      Completed on {{ attempt.completed_at.strftime('%d %b %Y, %I:%M %p') }}
+    </p>
+  </div>
+
+  <div class="result-score text-center">
+    <div class="score-big">{{ attempt.score }}/{{ attempt.total_questions }}</div>
+    <div class="text-muted small">Score</div>
+
+    ```
+    <!-- ✅ Percentage (NEW) -->
+    <div class="mt-2">
+      {% set percent = (attempt.score / attempt.total_questions * 100) | round(1) %}
+      <span class="badge bg-info">{{ percent }}%</span>
+    </div>
+    ```
+
+  </div>
+</div>
+
+<!-- ✅ Stats -->
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="stat-card text-center">
+      <span>Correct Answers</span>
+      <strong>{{ attempt.score }}</strong>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card text-center">
+      <span>Total Questions</span>
+      <strong>{{ attempt.total_questions }}</strong>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card text-center">
+      <span>Time Taken</span>
+      <strong>{{ attempt.time_taken }}s</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Answer Review -->
+
+<div class="panel-card mt-4">
+  <h4 class="fw-bold mb-3">Answer Review</h4>
+
+  <div class="table-responsive">
+    <table class="table table-modern align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Question</th>
+          <th>Your Answer</th>
+          <th>Correct</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      ```
+      <tbody>
+        {% for ans in attempt.answers %}
+        <tr>
+          <td>{{ loop.index }}</td>
+
+          <td>{{ ans.question.text }}</td>
+
+          <!-- ✅ Safe answer display -->
+          <td>
+            {% if ans.selected_option %}
+            <span class="badge bg-secondary">{{ ans.selected_option }}</span>
+            {% else %}
+            <span class="badge bg-warning text-dark">Not answered</span>
+            {% endif %}
+          </td>
+
+          <td>
+            <span class="badge bg-info">
+              {{ ans.question.correct_option }}
+            </span>
+          </td>
+
+          <td>
+            {% if ans.is_correct %}
+            <span class="badge bg-success">✔ Correct</span>
+            {% else %}
+            <span class="badge bg-danger">✖ Wrong</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    ```
+
+  </div>
+
+  <!-- ✅ Buttons -->
+
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-light rounded-pill px-4">
+      Dashboard
+    </a>
+
+    ```
+    <a href="{{ url_for('leaderboard', quiz_id=attempt.quiz.id) }}" class="btn btn-outline-primary rounded-pill px-4">
+      Leaderboard
+    </a>
+    ```
+
+  </div>
+</div>
+
+{% endblock %}
